@@ -12,7 +12,7 @@ concurrency:
 jobs:
   check:
     name: Check for new commits
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     outputs:
@@ -37,7 +37,7 @@ jobs:
     name: Build nightly packages
     needs: check
     if: needs.check.outputs.has_changes == 'true' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -95,7 +95,7 @@ jobs:
   publish:
     name: Publish nightly to PyPI
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment:
       name: pypi
     permissions:
